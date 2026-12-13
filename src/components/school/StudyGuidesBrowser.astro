@@ -6,6 +6,8 @@
 // Drop a PDF into the bucket via the Cloudflare dashboard, name the folders
 // however reads naturally, and it shows up here on next page load, no
 // redeploy. See workers/files-list/README.md for more on the convention.
+// Files committed under public/study-guides/ use the same folder convention and
+// are merged with the bucket listing.
 interface Props {
   prefix?: string;
 }
@@ -13,9 +15,18 @@ interface Props {
 const { prefix = '' } = Astro.props;
 const apiBase =
   import.meta.env.PUBLIC_FILES_API_URL || 'https://hailehq-files-list.files-list.workers.dev';
+
+// Lazy glob: only the paths are read, nothing is imported.
+const local = Object.keys(import.meta.glob('/public/study-guides/**/*.pdf'))
+  .map((path) => path.slice('/public/study-guides/'.length))
+  .filter((name) => name.startsWith(prefix))
+  .map((name) => ({
+    name,
+    url: `/study-guides/${name.split('/').map(encodeURIComponent).join('/')}`,
+  }));
 ---
 
-<div data-study-guides data-prefix={prefix} data-api={apiBase}>
+<div data-study-guides data-prefix={prefix} data-api={apiBase} data-local={JSON.stringify(local)}>
   <p class="where">Loading study guides…</p>
 </div>
 
@@ -135,7 +146,9 @@ const apiBase =
 
         const chapters = subjects.get(subjectLabel)!;
         const chapterLabels = [...chapters.keys()].sort(
-          (a, b) => chapterRank(a) - chapterRank(b) || (a ?? '').localeCompare(b ?? ''),
+          (a, b) =>
+            chapterRank(a) - chapterRank(b) ||
+            (a ?? '').localeCompare(b ?? '', undefined, { numeric: true }),
         );
 
         for (const chapterLabel of chapterLabels) {
@@ -176,14 +189,16 @@ const apiBase =
   async function hydrate(el: HTMLElement) {
     const prefix = el.dataset.prefix ?? '';
     const api = el.dataset.api ?? '';
+    const local: RemoteFile[] = JSON.parse(el.dataset.local ?? '[]');
 
     try {
       const res = await fetch(`${api}/list?prefix=${encodeURIComponent(prefix)}`);
       if (!res.ok) throw new Error(`status ${res.status}`);
       const data = await res.json();
-      render(el, Array.isArray(data.files) ? data.files : []);
+      render(el, [...local, ...(Array.isArray(data.files) ? data.files : [])]);
     } catch {
-      renderError(el);
+      if (local.length) render(el, local);
+      else renderError(el);
     }
   }
 
