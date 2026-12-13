@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treasure Island, Chapters 6-10 — Read Aloud</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<style>html,body{margin:0;background:#F1EBDC;}body{padding-bottom:env(safe-area-inset-bottom,0px);}#app .bar{padding-top:env(safe-area-inset-top,0px);}</style>
+</head>
+<body>
+<!-- Read-Aloud Player — Treasure Island, Chapters 6-10 -->
+<div id="app">
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="idplate">
+        <span class="eyebrow">Treasure Island · Classic Starts</span>
+        <h1>Treasure Island, Chapters 6-10</h1>
+      </div>
+      <div class="sittings" role="tablist" aria-label="Sittings">
+        <button class="sit" data-sit="0" role="tab">Sitting 1</button>
+        <button class="sit" data-sit="1" role="tab">Sitting 2</button>
+        <button class="sit" data-sit="2" role="tab">Sitting 3</button>
+      </div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="console">
+    <div class="console-inner">
+      <button id="playBtn" class="play" aria-label="Play">
+        <span class="play-icon" id="playIcon">&#9654;</span><span id="playLabel">Read aloud</span>
+      </button>
+      <div class="steps">
+        <button id="prevBtn" class="step" aria-label="Previous sentence">&#9664;&#124;</button>
+        <button id="nextBtn" class="step" aria-label="Next sentence">&#124;&#9654;</button>
+      </div>
+      <label class="ctrl">
+        <span>Speed</span>
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9">
+        <output id="rateOut">0.90&times;</output>
+      </label>
+      <label class="ctrl grow">
+        <span>Voice</span>
+        <select id="voiceSel"></select>
+      </label>
+    </div>
+  </div>
+
+  <main id="page"></main>
+
+  <footer class="colophon">
+    <p>Text scanned from your copy of the Classic Starts edition of Treasure Island, for Lucas’s personal study. Reading voice comes from this device, so nothing is sent anywhere.</p>
+  </footer>
+</div>
+
+<script>
+const SECTIONS = [{"n": "6", "title": "The Captain’s Papers", "pages": "pages 29-32", "sitting": 0, "items": [{"t": "p", "x": "We rode hard to Dr. Livesey’s with the head officer, Mr. Dance, leading the way. We got down from our horses but found the doctor out and went on to find him at dinner with the Squire. We were quickly let in and brought to the great library. Dr. Livesey was chatting with the Squire, surrounded by shelves of books."}, {"t": "p", "x": "The Squire was quick to ask what our business was, but once they knew, I could see their interest and desire to know more. They were cheered that we had returned to the inn, and Mr. Trelawney, the Squire, began to pace the floor. “Mr. Dance,” he said, “you are a noble fellow and shouldn’t waste time worrying about trampling that blind mischief maker. The boy Hawkins here is as good as gold.”"}, {"t": "p", "x": "It was then decided that we should see what this packet contained. Two of the men had a servant fetch me something hot to eat, which I devoured. Mr. Dance and the doctor talked over various matters, but soon the conversation returned to recent events. The doctor asked if the Squire had heard of this man Flint."}, {"t": "p", "x": "“Heard of him! He is the most bloodthirsty pirate who ever sailed. All pirates feared him, and I once even saw his sails off Trinidad! The richest and meanest pirate of them all was Flint!”"}, {"t": "p", "x": "They all thought that there must be some clue to a great treasure in the packet. If this was so, the Squire would provide a ship and use it to search out the treasure, no matter the cost. Dr. Livesey agreed and set it down on the table. We quickly cut open its stitching and found that it contained a book and a sealed paper. They agreed to try the book first and invited me to look closer and share in the discovery. Dr. Livesey and I were puzzled by its strange markings and figures in columns, but the Squire knew what we held in our hands."}, {"t": "p", "x": "“This is that black-hearted rascal’s account book!” And so it was, a ledger of ships boarded, fortunes stolen, and moneys owing in French, Spanish, and English coin."}, {"t": "p", "x": "We then turned our attention to the sealed packet. When the doctor opened it, a map fell out with notes and directions, along with longitudes and latitudes. And just past a hill marked “The Spyglass,” we saw a note that read “bulk of treasure here.” There were further directions to a place called Skeleton Island."}, {"t": "p", "x": "The Squire was overjoyed and commanded that a great ship be found and a journey commenced at once."}, {"t": "p", "x": "“I shall be Admiral. You, Livesey, will be ship’s doctor; and Hawkins here our cabin boy! And we'll bring along my own men—Redruth, Joyce, and Hunter.”"}, {"t": "p", "x": "He was thrilled, and his face showed it. But the doctor had one thing to say. “The only man I am afraid of is you, Trelawney, for you cannot hold your tongue! There are pirates out there who will kill for this, and who will take any risks to get at it. We must stay together until our ship is at sea. I will stay with Jim, but none of us must speak a word about any of this.”"}, {"t": "p", "x": "And with that, the Squire promised to be silent as the grave."}]}, {"n": "7", "title": "The Crew Is Assembled", "pages": "pages 33-36", "sitting": 0, "items": [{"t": "p", "x": "It took time to get ready. The doctor and the Squire both had work to do. I stayed at the hall under the watch of Redruth, the gamekeeper, waiting with eagerness. I spent my time studying the map and imagined how our journey would be: thick with danger and enemies and intrigue. But, of course, nothing I imagined was as strange and tragic as what occurred when our true journey began."}, {"t": "p", "x": "One day a letter came, addressed to Dr. Livesey or myself. I opened it with Redruth standing next to me, and scanned its message. The Squire had found a ship called the Hispaniola, which he purchased from a man named Blandly. This man, by his own admission, had been in town, talking of the treasure we would soon be sailing for. He had stumbled upon an old sailor, down on his luck, who offered to be the ship’s cook and who could help put together a crew."}, {"t": "p", "x": "“Long John Silver he is called, and has lost a leg in his country’s service. He has no pension and I took him on immediately. He is a great man and we are lucky to have him!”"}, {"t": "p", "x": "Furthermore, Long John Silver had helped him pick a crew for our journey, including a first mate named Arrow. The letter finished with the Squire’s excitement about our voyage and recommended I should spend one night with my mother before leaving."}, {"t": "p", "x": "I found her in good health and was happy to see that the Squire had had the inn repaired and repainted. He had also sent her an apprentice, and when I saw that I had been replaced, I wept. I had only been thinking of my adventures, but now I understood that I was truly leaving home. The next morning, as we walked away from the inn, I thought of Captain Billy Bones and the way he had walked along the shore. The Admiral Benbow was soon out of sight. We next went by coach to Bristol. I saw that the quay and the docks were a busy, furious place with the smell of tar and salt. There were sailors with rings in their ears, and some who wore pigtails, while others walked by like proud peacocks. I thought that now I was going to be one of them and was delighted! We then met the Squire, who was dressed like a ship’s Admiral in all his finery."}, {"t": "p", "x": "“Oh sir,” I cried, “when do we sail?”"}, {"t": "p", "x": "“We sail tomorrow!” he answered."}]}, {"n": "8", "title": "At the Sign of the Spyglass", "pages": "pages 37-40", "sitting": 1, "items": [{"t": "p", "x": "After breakfast, the Squire sent me to go meet John Silver at the sign of the Spyglass. I made my way there and found a neat tavern full of seafaring men who talked loudly, rarely stopping their singing and laughing. I saw a man with his leg cut off at the hip and knew it had to be Long John."}, {"t": "p", "x": "He carried a crutch and hopped with great speed, cheerful and laughing among the customers. Now, I had long worried that this might be the one-legged man whom the Captain was so afraid of, but seeing him, I knew he was a very different sort from Pew, the Captain, and Black Dog. So I approached him and handed him the Squire’s letter. He shook my hand firmly and smiled."}, {"t": "p", "x": "“So you are our new cabin boy!” he said loudly."}, {"t": "p", "x": "Suddenly, a man jumped up from the bar and made for the street. I knew at once by his look and missing fingers who it was. I cried out that I had just seen Black Dog. “I don’t care who he is, he shall pay for his vile deeds!” said Long John, and sent one of his men after him. He then quizzed me about the man and said he had never heard the name. Then he grabbed the man who had been talking to Black Dog. He admitted that the blind beggar had also been in the bar and told us that his name was... Pew!"}, {"t": "p", "x": "Long John became quite excited about tracking down Black Dog and assured me that his man Ben would find him."}, {"t": "p", "x": "“Talking of throwing someone overboard, was he? It’s him I'll throw overboard if I get the chance!”"}, {"t": "p", "x": "As he ranted, Long John walked up and down with his one leg and his crutch, cursing Black Dog and all those like him. Seeing Black Dog had made me suspicious, but John Silver had put on a good show. I was sure he was an innocent man, and he was clever at convincing me. He told me how worried he was that I would think badly of him for having such low-life persons in his tavern. He made me believe that if only he’d had his other leg, he would have caught the man himself."}, {"t": "p", "x": "We decided to report to Mr. Trelawney right away and so began our journey down to the water. There he laughed, told old sea stories, and explained the different kinds of boats to me. He told me of their cargo and the way they were made and repeated phrases until I knew them like an old sailor. I began to think of him as the best of all shipmates."}, {"t": "p", "x": "When we arrived, Dr. Livesey was there. Long John told the story to both men in lively fashion and asked for my agreement regarding what had happened. I simply nodded yes to everything he said. When he had finished, he made his way back to the tavern, and we all agreed to be on board by four that afternoon."}, {"t": "p", "x": "“Well, Trelawney, I don’t put much stock in your judgment,” said the doctor, “but Silver is an ace! Now, Jim,” he said to me, “let’s go see our ship!”"}]}, {"n": "9", "title": "The Captain Has Doubts", "pages": "pages 41-44", "sitting": 1, "items": [{"t": "p", "x": "We swiftly made our way to the harbor, where the Hispaniola lay beside the other great ships. Then we met the mate, Mr. Arrow, whose earrings and squinty eye made us look twice. Shortly after, we met Captain Smollett, who asked to speak immediately to both the Squire and the doctor in the Squire’s cabin."}, {"t": "p", "x": "“Well, Captain Smollett,” said Mr. Trelawney, “what have you to say?”"}, {"t": "p", "x": "The Captain scowled and refused to mince words. He was a plainspoken man."}, {"t": "p", "x": "“I don’t like the men and I don’t like my officer. That’s short and sweet.”"}, {"t": "p", "x": "Of the ship he had no complaints, but he went on to relate that he felt the men already knew too much about our quest for treasure. And he didn’t think it right that he knew less than they did about our journey."}, {"t": "p", "x": "“I don’t like treasure voyages and I certainly don’t like secret journeys of which even the cook’s parrot has been informed. He’s blabbed of the treasure already. I think it’s a dangerous voyage we are about to take.”"}, {"t": "p", "x": "He complained of many other things, and asked if we were determined to go on with our treasure journey."}, {"t": "p", "x": "“Like iron!” answered the Squire."}, {"t": "p", "x": "“Well then,” replied the Captain, “I suggest we separate the powder from the arms. I also suggest that all of your own men sleep in the same area beside the cabin. Finally, I suggest there be no more mention of this treasure. The crew already knows the exact location of the island.”"}, {"t": "p", "x": "To this, the Squire protested that he had told no one, and we believed him. But somehow the crew had gotten wind of our journey and our goal—and that was a dangerous bit of news."}, {"t": "p", "x": "“I don’t know,” added the Captain, “who has the map, but I demand that it be kept even from Mr. Arrow or I shall resign.”"}, {"t": "p", "x": "It was clear that the Captain feared a mutiny, and only the doctor's assuring words were able to return him to a calm state. As for Mr. Trelawney, he took offense and scowled at the Captain."}, {"t": "p", "x": "“I have heard you and will do as you ask; but I do not think better of you for it.”"}, {"t": "p", "x": "This the Captain shrugged off, and we were soon out on deck examining our fine ship. I was shown my hammock and the arrangements of powder and weapons—and our sleeping berths were soon changed."}, {"t": "p", "x": "Long John Silver and two other men arrived on board shortly after and tried to protest our changes, but the Captain sent them sharply belowdecks."}, {"t": "p", "x": "“That’s a good man, Captain,” said the doctor."}, {"t": "p", "x": "But it was clear the Captain was reserving judgment on his entire crew—he even sent me with a sharp word belowdecks to help Long John, saying he would have no favorites on the ship. By then, I guarantee you, I disliked him intensely."}]}, {"n": "10", "title": "What I Heard in the Apple Barrel, and Afterward", "pages": "pages 45-55", "sitting": 2, "items": [{"t": "p", "x": "We worked well into the night. I was thrilled with the sea talk and quick banter of the men. As we worked, Long John raised up his crutch like a baton and started up his fast-paced sea chantey:"}, {"t": "p", "x": "“Fifteen men on a dead man's chest—”"}, {"t": "p", "x": "And the whole crew joined in with,"}, {"t": "p", "x": "“Yo-ho-ho and a bottle of rum!”"}, {"t": "p", "x": "Even then, in my excitement, it brought me back to our own Captain at the inn. Before I knew it, we were on our voyage to Treasure Island."}, {"t": "p", "x": "The voyage was long and the Hispaniola soon proved itself to be an able vessel that sped us along on our journey. Not so with Mr. Arrow. He often seemed seasick, and though the doctor tried to look after him, he stumbled about on deck and had to be helped into bed as often as not. One day, he disappeared entirely."}, {"t": "p", "x": "“Well,” said Captain Smollett, “that’s a relief. Overboard and good riddance.” And with this, the Captain had to find a new mate, and did so in Israel Hands, the wily old seaman who was a great friend of Long John Silver."}, {"t": "p", "x": "Long John himself turned out to be a great seaman in his own way. He was quick and nimble and ever helpful, and the men loved him dearly. I spent much of my time by his side in the galley, helping with the cooking, with Long John and his parrot for my only company."}, {"t": "p", "x": "“I call my parrot,” he told me, “Cap’n Flint, after the famous pirate!”"}, {"t": "p", "x": "At this, the parrot would squawk out “Pieces of eight, pieces of eight!” and would carry on until his master covered the cage with a shred of torn sail. He then told me of its great age and the parrot’s many voyages. During this time, we drew close, and thought him the best of men and a true friend."}, {"t": "p", "x": "In the meantime, Captain Smollett and the Squire remained distant. Everything about the Captain’s displeasure interfered with Mr. Trelawney’s sense of adventure and joy at being aboard. The crew, on the other hand, never had an easier time of it, I imagine. There was good wind and good food for all, and even a big barrel of apples on deck at all times for any to take his pick of the sweet fruit. All of this the Captain considered taking away from us, but as you will see, the apple barrel did eventually serve its purpose. If not for that barrel, we might have had no warning and might all have been killed in a foul manner."}, {"t": "p", "x": "Late one day, as the sun was going down, I chose to go and find an apple for myself out of the barrel and, finding it nearly empty, crawled right in to get to the bottom. Once inside, I sat there with the darkness coming on and began to feel quite sleepy."}, {"t": "p", "x": "Suddenly, though, I heard a muffled voice and sensed a body leaning against the barrel that I knew to be Silver himself. After hearing only the first few words, I trembled with fear, for now I knew that the lives of the few honest men left on board depended on me alone. The fearful whispering continued."}, {"t": "p", "x": "“Flint was Captain and I was quartermaster. It was on that voyage,” continued Silver, “that I lost my leg and Pew lost his eyes. That ship was dripping with red blood and fit to sink with all the gold we found.”"}, {"t": "p", "x": "I soon heard that he was spinning yarns for the youngest hand on deck, who was thrilled with his tales. I blushed to hear him use the same compliments on this lad that he had used on me. I knew then that I had been played for a fool. I was filled with rage and shame."}, {"t": "p", "x": "“We gentlemen of fortune live rough and lean but when we get back to shore, we carry hundreds of pounds, not handfuls of coins. I began just like you but made my fortune at sea. By now, my wife has sold my tavern and taken all my money—we’ll meet up again one day I’m sure. Oh, on our journeys, some feared Flint and some feared Pew, but all feared Long John Silver. That was the roughest crew afloat—the Devil himself would have been afraid to sail with them. I tell you I am not a boasting man, but you may be sure of yourself on old John’s ship.”"}, {"t": "p", "x": "It was clear the lad was under his influence, and Silver continued to flatter and stroke him. Soon enough, as John continued to talk of gentlemen of fortune, I understood that he meant pirates, and that he himself was one. By and by, Israel, one of the crew, came up to talk with them."}, {"t": "p", "x": "“Look here, John and Dick,” he said, “how long are we going to stand off? I’ve had enough of Captain Smollett, by thunder!”"}, {"t": "p", "x": "Then Silver turned hard on the man. “You’ll attack now and take away the Captain who can steer this ship to the treasure, all for a better berth to lay your scurvy head in! You'll wait and you'll act only on my signal!”"}, {"t": "p", "x": "“And then,” asked Israel, “what do we do with them?”"}, {"t": "p", "x": "“My vote,” said Long John, “is death. When I'm living like a king later, I don’t want survivors coming back to have me hanged. Now, Dick, have yourself a sweet apple from this here barrel, courtesy of me.”"}, {"t": "p", "x": "With this, I froze, for I knew the game was over. I thought of running, but could find no strength. But Israel himself saved my life, saying he was too excited by the thought of their mutiny to eat anything more that day. Long John laughed a wicked laugh, while Israel headed belowdecks."}, {"t": "p", "x": "Suddenly, the moon came up and the call went out over the sail as the lookout shouted, “Land ho!”"}, {"t": "p", "x": "With that, all the ship’s men were on deck, trying to stare through the fog at our destination. The Captain gave out orders and asked if any had seen this island. To my surprise, Long John’s voice rang out, admitting he had once stayed there. When the Captain asked him where we might anchor, John answered him clearly."}, {"t": "p", "x": "“Skeleton Island they call it. It was a pirates’ place at one time, but no more. That hill is the Fore-Mast hill and that big one The Spyglass, as they used it for a lookout.”"}, {"t": "p", "x": "With that, the Captain produced a chart for Silver to see. As the pirate leaned forward I saw his disappointment, for this was a new chart that laid out the island, but with no red crosses or written notes leading to the treasure. Silver still pointed out where we might anchor and complimented the Captain on bringing us so speedily to our destination. I was now truly frightened of Silver, and as he drew up to me, I shivered."}, {"t": "p", "x": "“Oh, Hawkins son, this is a sweet spot, this island. I’ll pack you a lunch and we'll go and spend an afternoon exploring. I remember being here as a youth myself.”"}, {"t": "p", "x": "With that, he clapped me on the shoulder and left me while I turned my attention to the doctor. I hurriedly told him that something terrible had happened and that he should find an excuse to get belowdecks with the Captain and Mr. Trelawney and then to call me down, too. He wasted no time explaining the situation to the Captain, who called all hands to deck."}, {"t": "p", "x": "“Lads,” he said, “this is the island we’ve been sailing for. And, to celebrate, Mr. Trelawney will provide double rations today and tomorrow for every sailor aboard. Please excuse us now while we go belowdecks and have a feast for ourselves!”"}, {"t": "p", "x": "With that, there was a cheer for the Squire and the Captain, led by Long John himself, that treacherous pirate. Then the three men headed belowdecks and soon called me to join them."}, {"t": "p", "x": "“Well, Hawkins,” said the Squire, “speak your mind.”"}, {"t": "p", "x": "With that, I told them all that had happened. They then sat me down, patting me on the back and congratulating me for all the good work I had done."}, {"t": "p", "x": "“I have been a fool,” the Squire said. But the Captain was quick to confess that he, too, had been taken in by the crew’s hard work. Now they all cursed Long John Silver’s name for leading them astray. It was time to figure out how many honest men were still on board. We counted no more than seven."}, {"t": "p", "x": "“There’s nothing to do but wait until we know who is honest and who is not. We shall have to lay back and wait and see—that’s the best we can do.”"}, {"t": "p", "x": "“Hawkins,” said the Squire, “I put my faith in you—whatever you can find out will be important to us.”"}, {"t": "p", "x": "With this I felt deep fear. There were six of us (seven, if I included myself), against nineteen hardened pirates."}]}];
+const BREAKS = [{"after": 1, "title": "End of Sitting 1", "asks": ["What is on the map?", "Why must the treasure stay a secret?", "Who did the Squire hire as cook, and why does that matter?"], "final": false}, {"after": 3, "title": "End of Sitting 2", "asks": ["Do you trust Long John yet? Why?", "Why does Captain Smollett dislike this voyage?", "What would you do if you were the Captain?"], "final": false}, {"after": 4, "title": "End of Sitting 3", "asks": ["What did Jim hear in the apple barrel?", "How did Jim feel about Silver before and after?", "What should the good men do now?"], "final": true}];
+</script>
+
+
+<style>
+#app{
+  --lapis:#1E2F72; --lapis-deep:#15214C; --gold:#B0842B; --leaf:#EBCB77;
+  --vermilion:#A6321F; --ink:#2A2520; --ink-soft:#574E42;
+  --vellum:#F1EBDC; --vellum-2:#E5DAC2; --rule:#C9BC9F;
+  background:var(--vellum); color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  margin:0; padding:0 0 3rem; line-height:1.6;
+}
+#app *{box-sizing:border-box;}
+#app button, #app select, #app input{font-family:ui-sans-serif,system-ui,"Segoe UI",Helvetica,Arial,sans-serif;}
+#app :focus-visible{outline:2px solid var(--leaf); outline-offset:2px;}
+
+/* ---------- header ---------- */
+#app .bar{position:sticky; top:0; z-index:20; background:var(--lapis); color:#F4EFE3;
+  box-shadow:0 1px 0 var(--lapis-deep), 0 6px 18px rgba(21,33,76,.18);}
+#app .bar-inner{display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; align-items:flex-end;
+  justify-content:space-between; padding:.85rem 1.25rem .7rem; max-width:70rem; margin:0 auto;}
+#app .eyebrow{display:block; font-family:ui-sans-serif,system-ui,sans-serif; font-size:.66rem;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--leaf); margin-bottom:.2rem;}
+#app .bar h1{margin:0; font-size:1.12rem; font-weight:600; letter-spacing:.01em;}
+#app .sittings{display:flex; gap:.3rem;}
+#app .sit{background:transparent; color:#DCD3BE; border:1px solid rgba(235,203,119,.45);
+  padding:.35rem .7rem; font-size:.75rem; letter-spacing:.06em; border-radius:2px; cursor:pointer;}
+#app .sit:hover{background:rgba(235,203,119,.14); color:#fff;}
+#app .sit[aria-selected="true"]{background:var(--leaf); border-color:var(--leaf); color:var(--lapis-deep); font-weight:600;}
+#app .progress{height:3px; background:var(--lapis-deep);}
+#app .progress-fill{height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--leaf)); transition:width .25s linear;}
+
+/* ---------- console ---------- */
+#app .console{position:sticky; top:var(--barH,64px); z-index:19; background:var(--vellum-2);
+  border-bottom:1px solid var(--rule);}
+#app .console-inner{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem;
+  max-width:70rem; margin:0 auto; padding:.6rem 1.25rem;}
+#app .play{display:inline-flex; align-items:center; gap:.5rem; background:var(--vermilion); color:#FDF6E6;
+  border:none; border-radius:2px; padding:.6rem 1.1rem; font-size:.9rem; font-weight:600; letter-spacing:.02em;
+  cursor:pointer; box-shadow:0 2px 0 #7C2416;}
+#app .play:hover{background:#B93B26;}
+#app .play:active{transform:translateY(1px); box-shadow:0 1px 0 #7C2416;}
+#app .play-icon{font-size:.8rem;}
+#app .steps{display:flex; gap:.3rem;}
+#app .step{background:#F6F1E4; border:1px solid var(--rule); color:var(--ink-soft);
+  padding:.5rem .6rem; font-size:.8rem; border-radius:2px; cursor:pointer;}
+#app .step:hover{background:#fff; color:var(--ink);}
+#app .ctrl{display:flex; align-items:center; gap:.45rem; font-family:ui-sans-serif,system-ui,sans-serif;
+  font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft);}
+#app .ctrl.grow{flex:1 1 14rem; min-width:12rem;}
+#app .ctrl select{flex:1; background:#F6F1E4; border:1px solid var(--rule); color:var(--ink);
+  padding:.35rem .4rem; font-size:.78rem; text-transform:none; letter-spacing:0; border-radius:2px; max-width:100%;}
+#app .ctrl input[type=range]{width:6.5rem; accent-color:var(--vermilion);}
+#app output{font-variant-numeric:tabular-nums; min-width:3.2rem;}
+#app .notice{flex:1 1 100%; color:var(--vermilion); font-family:ui-sans-serif,system-ui,sans-serif; font-size:.8rem;}
+
+/* ---------- page ---------- */
+#app main{max-width:70rem; margin:0 auto; padding:2rem 1.25rem 0;}
+#app .sec{display:grid; grid-template-columns:7.5rem minmax(0,40rem); gap:0 2.5rem; margin:0 0 2.6rem;}
+#app .rubric{font-family:ui-sans-serif,system-ui,sans-serif; text-align:right; padding-top:.55rem;
+  border-right:1px solid var(--rule); padding-right:1rem;}
+#app .rubric .num{display:block; font-family:"Iowan Old Style",Palatino,Georgia,serif;
+  font-size:1.25rem; color:var(--vermilion); letter-spacing:.06em;}
+#app .rubric .pg{display:block; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-top:.25rem;}
+#app h2{margin:0 0 1rem; font-size:1.5rem; font-weight:600; line-height:1.25; display:flex; gap:.7rem; align-items:flex-start;}
+#app .initial{flex:none; width:2.6rem; height:2.6rem; background:var(--lapis); color:var(--leaf);
+  display:grid; place-items:center; font-size:1.6rem; line-height:1; border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 3px var(--lapis-deep);}
+#app .para,#app .caption,#app .framing,#app .vocab{font-size:1.28rem; line-height:1.72; margin:0 0 1.15rem; color:var(--ink-soft);}
+#app .para{text-align:left;}
+#app .caption{font-size:1.05rem; font-style:italic; color:#6B6153; border-left:2px solid var(--rule); padding-left:.9rem;}
+#app .framing{font-size:1.05rem; background:#F7F2E3; border:1px solid var(--rule); border-left:4px solid var(--gold); padding:.7rem .9rem;}
+#app .vocab{font-size:1.08rem; background:rgba(176,132,43,.09); border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); padding:.6rem .85rem;}
+#app .vw{font-weight:700; color:var(--vermilion);}
+#app .vocab em{color:var(--ink-soft);}
+#app .s{border-radius:2px; padding:.05em 0; transition:background-color .18s ease, color .18s ease; cursor:pointer;}
+#app .s:hover{background:rgba(30,47,114,.07);}
+#app .s.now{background:linear-gradient(90deg,rgba(235,203,119,.85),rgba(235,203,119,.5));
+  color:var(--ink); box-shadow:-.35rem 0 0 var(--gold);}
+#app .sec.active .para,#app .sec.active .caption,#app .sec.active .vocab{color:var(--ink);}
+
+/* ---------- break cards ---------- */
+#app .brk{grid-column:1/-1; max-width:44rem; margin:0 auto 2.6rem; background:#F7F2E3;
+  border:1px solid var(--rule); border-top:3px solid var(--vermilion); padding:1.1rem 1.3rem;}
+#app .brk h3{margin:0 0 .2rem; font-size:1.05rem; letter-spacing:.02em;}
+#app .brk .sub{font-family:ui-sans-serif,system-ui,sans-serif; font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-soft); margin:0 0 .7rem;}
+#app .brk ul{margin:0 0 .9rem; padding-left:1.1rem; font-size:1.05rem; color:var(--ink-soft);}
+#app .brk li{margin-bottom:.35rem;}
+#app .brk button{background:var(--lapis); color:#F4EFE3; border:none; padding:.5rem .9rem;
+  font-size:.78rem; letter-spacing:.06em; border-radius:2px; cursor:pointer;}
+#app .brk button:hover{background:var(--lapis-deep);}
+#app .brk.flash{animation:flash 1.1s ease;}
+@keyframes flash{0%,100%{background:#F7F2E3;}35%{background:#F3E4BE;}}
+
+#app .colophon{max-width:44rem; margin:1rem auto 0; padding:1.4rem 1.25rem 0; border-top:1px solid var(--rule);}
+#app .colophon p{font-family:ui-sans-serif,system-ui,sans-serif; font-size:.7rem; line-height:1.6; color:#7A7060; margin:0;}
+
+@media (max-width:820px){
+  #app .sec{grid-template-columns:1fr; gap:.4rem;}
+  #app .rubric{text-align:left; border-right:none; border-left:3px solid var(--vermilion); padding:0 0 0 .7rem; margin-bottom:.6rem;}
+  #app .rubric .num{display:inline; font-size:1rem; margin-right:.6rem;}
+  #app .rubric .pg{display:inline;}
+  #app .para,#app .caption,#app .framing,#app .vocab{font-size:1.16rem;}
+  #app .bar h1{font-size:.98rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  #app *{animation:none !important; transition:none !important;}
+}
+</style>
+
+<script>
+(function(){
+  const app = document.getElementById("app");
+  const page = document.getElementById("page");
+  const synth = window.speechSynthesis;
+  const SENT = [];      // {el, speak, sitting, sec}
+  let idx = 0, playing = false, voices = [], voice = null;
+  let rate = 0.9, stopAtBreak = true, keepPin = null;
+
+  /* ---------- spoken-text fixes: names and years ---------- */
+  const SAY = [
+    [/\bQuran\b/g,"Kor-ahn"], [/\bAllah\b/g,"Ah-lah"],
+    [/\bUmar\b/g,"Oo-mar"], [/\bOsman\b/g,"Oss-mahn"], [/\bAli\b/g,"Ah-lee"],
+    [/\bAbu Bakr\b/g,"Ah-boo Bah-ker"], [/\bIbn Sina\b/g,"Ib-in See-nah"],
+    [/\bShia\b/g,"Shee-ah"], [/\bSunni\b/g,"Soo-nee"], [/\bcaliph(s?)\b/g,"kay-lif$1"],
+    [/\bMedina\b/g,"Meh-dee-nah"], [/\bAlexius I\b/g,"Alexius the First"],
+    [/\bUrban II\b/g,"Urban the Second"], [/\bHenry III\b/g,"Henry the Third"],
+    [/\bdromedary\b/g,"drom-uh-dair-ee"], [/\bminarets?\b/g,"min-uh-rets"],
+    [/\bmosques\b/g,"mosks"], [/\bmosque\b/g,"mosk"], [/\bpapyrus\b/g,"puh-pie-russ"],
+    [/\bMoguls\b/g,"Moh-guls"], [/\bmid-1000s\b/g,"middle ten hundreds"],
+    [/\bGenoways\b/g,"Jen-oh-ways"], [/\bFroissart\b/g,"Frwah-sar"], [/\bCrecy\b/g,"Kress-ee"],
+    [/\bAgincourt\b/g,"Aj-in-court"], [/\bOrleans\b/g,"Or-lay-on"], [/\bdauphin\b/g,"doh-fan"],
+    [/\bCalais\b/g,"Kal-ay"], [/\bGutenberg\b/g,"Goo-ten-berg"], [/\bCharles VII\b/g,"Charles the Seventh"],
+    [/\bHenry V\b/g,"Henry the Fifth"], [/\bEdward III\b/g,"Edward the Third"], [/\bper capita\b/g,"per cap-it-uh"],
+    [/\bKumbi Saleh\b/g,"Koom-bee Sah-leh"], [/\bTeghaza\b/g,"Teh-gah-zah"], [/\bTaghaza\b/g,"Tah-gah-zah"],
+    [/\bIbn Battuta\b/g,"Ib-in Bah-too-tah"], [/\bSusu\b/g,"Soo-soo"], [/\bSahel\b/g,"Sah-hel"],
+    [/\bTekrur\b/g,"Tek-roor"], [/\bSonghai\b/g,"Song-guy"], [/\bWalata\b/g,"Wah-lah-tah"],
+    [/\bAwdaghust\b/g,"Ow-dah-goost"], [/\bshea\b/g,"shee"], [/\bYusef\b/g,"Yoo-sef"],
+    [/\bAskia\b/g,"Ahs-kee-ah"], [/\bSunni Ali\b/g,"Soo-nee Ah-lee"], [/\bMansa Musa\b/g,"Mahn-sah Moo-sah"],
+    [/\bSundiata\b/g,"Soon-jah-tah"], [/\bTimbuktu\b/g,"Tim-buk-too"], [/\bGao\b/g,"Gow"],
+    [/\b1200s\b/g,"twelve hundreds"], [/\b1100s\b/g,"eleven hundreds"], [/\b1300s\b/g,"thirteen hundreds"],
+    [/\b1400s\b/g,"fourteen hundreds"], [/\b1500s\b/g,"fifteen hundreds"],
+    [/\b700s\b/g,"seven hundreds"], [/\b800s\b/g,"eight hundreds"], [/\b900s\b/g,"nine hundreds"],
+    [/\b1000s\b/g,"ten hundreds"], [/\b600s\b/g,"six hundreds"], [/\bBCE\b/g,"B C E"],
+    [/\bTaoudenni\b/g,"Tow-deh-nee"], [/\bGhiyaru\b/g,"Ghee-yah-roo"], [/\bAl Bakri\b/g,"Al Bah-kree"],
+    [/\bAlmoravids?\b/g,"Al-more-ah-vids"], [/\bAlmoravid\b/g,"Al-more-ah-vid"], [/\bgriots\b/g,"gree-ohs"], [/\bgriot\b/g,"gree-oh"],
+    [/\bAoudaghost\b/g,"Ow-dah-goast"], [/\bKoumbi\b/g,"Koom-bee"], [/\bKumbi\b/g,"Koom-bee"], [/\bDjenn[ée]\b/g,"Jen-nay"],
+    [/\bNiani\b/g,"Nee-ah-nee"], [/\bAgadez\b/g,"Ah-gah-dez"], [/\bdinars\b/g,"dee-nars"], [/\bdinar\b/g,"dee-nar"],
+    [/\bRashidun\b/g,"Rah-shee-doon"], [/\bUmayyad\b/g,"Oo-my-yad"], [/\bAbd al-Rahman\b/g,"Ab-dal Rah-mahn"],
+    [/\bTarik Ibn Zeyad\b/g,"Tah-rik Ib-in Zee-yad"], [/\bAbyssinia\b/g,"Ab-ih-sin-ee-uh"], [/\bSonni\b/g,"Soh-nee"],
+    [/\bAskiya\b/g,"Ahs-kee-yah"], [/\bsorghum\b/g,"sor-gum"], [/\bAbu Bakr ibn Umar\b/g,"Ah-boo Bah-ker ib-in Oo-mar"]
+  ];
+  const TENS = ["","ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function sayYear(y){
+    const n = parseInt(y,10);
+    if(n>=1100 && n<2000){
+      const hi = Math.floor(n/100), lo = n%100;
+      const hiTxt = TENS[Math.floor(hi/10)] + (hi%10 ? "-"+["","one","two","three","four","five","six","seven","eight","nine"][hi%10] : "");
+      if(lo===0) return hiTxt+" hundred";
+      if(lo<10) return hiTxt+" oh "+["","one","two","three","four","five","six","seven","eight","nine"][lo];
+      return hiTxt+" "+lo;
+    }
+    return y;
+  }
+  function spoken(t){
+    let s = t;
+    SAY.forEach(([re,to])=>{ s = s.replace(re,to); });
+    s = s.replace(/\b(\d{3,4})\s*CE\b/g, (m,y)=> sayYear(y)+" C E ");
+    s = s.replace(/\bCE\b/g,"C E");
+    return s;
+  }
+
+  /* ---------- build the page ---------- */
+  function sentences(t){
+    return (t.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [t]).map(s=>s.trim()).filter(Boolean);
+  }
+  function addSentence(host, display, speakText, sitting, secEl, secIdx){
+    const sp = document.createElement("span");
+    sp.className = "s";
+    sp.textContent = display + " ";
+    const i = SENT.length;
+    sp.addEventListener("click", ()=>{ goTo(i); play(); });
+    host.appendChild(sp);
+    SENT.push({el:sp, speak:speakText, sitting, sec:secEl, secIdx});
+  }
+
+  SECTIONS.forEach((sec, si)=>{
+    const secEl = document.createElement("section");
+    secEl.className = "sec";
+    secEl.dataset.sit = sec.sitting;
+    secEl.id = "sec"+si;
+
+    const rub = document.createElement("aside");
+    rub.className = "rubric";
+    rub.innerHTML = '<span class="num">'+sec.n+'</span><span class="pg">'+sec.pages+'</span>';
+
+    const body = document.createElement("div");
+    const h2 = document.createElement("h2");
+    const initialChar = sec.title.replace(/^[^A-Za-z]*/,"").charAt(0).toUpperCase();
+    h2.innerHTML = '<span class="initial" aria-hidden="true">'+initialChar+'</span><span>'+sec.title+'</span>';
+    body.appendChild(h2);
+
+    sec.items.forEach(item=>{
+      if(item.t === "v"){
+        const d = document.createElement("div");
+        d.className = "vocab";
+        const label = document.createElement("span");
+        label.innerHTML = '<span class="vw">'+item.w+'</span> <em>'+item.pos+'</em> ';
+        d.appendChild(label);
+        addSentence(d, item.x, "Vocabulary word. "+item.w+". "+item.x+".", sec.sitting, secEl, si);
+        body.appendChild(d);
+      } else {
+        const p = document.createElement("p");
+        p.className = item.t === "c" ? "caption" : (item.t === "q" ? "framing" : "para");
+        sentences(item.x).forEach(s=> addSentence(p, s, spoken(s), sec.sitting, secEl, si));
+        body.appendChild(p);
+      }
+    });
+
+    secEl.appendChild(rub); secEl.appendChild(body);
+    page.appendChild(secEl);
+
+    const brk = BREAKS.find(b=> b.after === si);
+    if(brk){
+      const card = document.createElement("div");
+      card.className = "brk";
+      card.id = "brk"+si;
+      card.innerHTML = '<p class="sub">Pause here</p><h3>'+brk.title+'</h3>'+
+        '<ul>'+brk.asks.map(q=>'<li>'+q+'</li>').join("")+'</ul>';
+      if(!brk.final){
+        const b = document.createElement("button");
+        b.textContent = "Keep reading";
+        b.addEventListener("click", ()=>{ play(); });
+        card.appendChild(b);
+      }
+      page.appendChild(card);
+    }
+  });
+
+  /* ---------- voices ---------- */
+  const voiceSel = document.getElementById("voiceSel");
+  const PREFERRED = ["Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Karen","Moira","Daniel","Alex"];
+  function loadVoices(){
+    if(!synth) return;
+    voices = synth.getVoices().filter(v=> /^en/i.test(v.lang));
+    if(!voices.length) voices = synth.getVoices();
+    voiceSel.innerHTML = "";
+    voices.forEach((v,i)=>{
+      const o = document.createElement("option");
+      o.value = i; o.textContent = v.name + " (" + v.lang + ")";
+      voiceSel.appendChild(o);
+    });
+    let pick = 0;
+    for(const name of PREFERRED){
+      const j = voices.findIndex(v=> v.name.indexOf(name) === 0);
+      if(j > -1){ pick = j; break; }
+    }
+    if(saved.voiceName){
+      const j = voices.findIndex(v=> v.name === saved.voiceName);
+      if(j > -1) pick = j;
+    }
+    voiceSel.value = pick; voice = voices[pick] || null;
+  }
+  voiceSel.addEventListener("change", ()=>{
+    voice = voices[voiceSel.value] || null;
+    save();
+    if(playing){ speakCurrent(); }
+  });
+
+  /* ---------- playback ---------- */
+  const playBtn = document.getElementById("playBtn");
+  const playIcon = document.getElementById("playIcon");
+  const playLabel = document.getElementById("playLabel");
+  const fill = document.getElementById("progressFill");
+
+  function scrollTo(el, block){
+    if(el && typeof el.scrollIntoView === "function"){
+      try{ el.scrollIntoView({block:block, behavior:"smooth"}); }catch(e){ el.scrollIntoView(); }
+    }
+  }
+  function paint(doScroll){
+    SENT.forEach((s,i)=> s.el.classList.toggle("now", i === idx));
+    document.querySelectorAll("#app .sec").forEach(s=> s.classList.remove("active"));
+    const cur = SENT[idx];
+    if(cur){
+      cur.sec.classList.add("active");
+      if(doScroll !== false){
+        const r = cur.el.getBoundingClientRect();
+        if(r.top < 150 || r.bottom > window.innerHeight - 60) scrollTo(cur.el, "center");
+      }
+      document.querySelectorAll("#app .sit").forEach(b=>
+        b.setAttribute("aria-selected", String(Number(b.dataset.sit) === cur.sitting)));
+    }
+    fill.style.width = ((idx+1)/SENT.length*100).toFixed(2) + "%";
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(SENT.length-1, i)); paint(); save(); }
+
+  function speakCurrent(){
+    if(!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(SENT[idx].speak);
+    if(voice) u.voice = voice;
+    u.rate = rate; u.pitch = 1;
+    u.onend = ()=>{
+      if(!playing) return;
+      const next = idx + 1;
+      if(next >= SENT.length){ setPlaying(false); flashBreak(SENT[idx].secIdx); return; }
+      if(stopAtBreak && SENT[next].sitting !== SENT[idx].sitting){
+        const doneSec = SENT[idx].secIdx;
+        idx = next; paint(); setPlaying(false);
+        flashBreak(doneSec);
+        return;
+      }
+      idx = next; paint(); save(); speakCurrent();
+    };
+    synth.speak(u);
+  }
+  function flashBreak(secIdx){
+    const c = document.getElementById("brk"+secIdx);
+    if(!c) return;
+    scrollTo(c, "center");
+    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+  }
+  function setPlaying(on){
+    playing = on;
+    playIcon.innerHTML = on ? "&#10073;&#10073;" : "&#9654;";
+    playLabel.textContent = on ? "Pause" : "Read aloud";
+    playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
+  }
+  function play(){ if(!synth) return; setPlaying(true); paint(); speakCurrent(); }
+  function pause(){ setPlaying(false); if(synth) synth.cancel(); }
+
+  playBtn.addEventListener("click", ()=> playing ? pause() : play());
+  document.getElementById("prevBtn").addEventListener("click", ()=>{ goTo(idx-1); if(playing) speakCurrent(); });
+  document.getElementById("nextBtn").addEventListener("click", ()=>{ goTo(idx+1); if(playing) speakCurrent(); });
+
+  const rateEl = document.getElementById("rate"), rateOut = document.getElementById("rateOut");
+  rateEl.addEventListener("input", ()=>{
+    rate = parseFloat(rateEl.value);
+    rateOut.textContent = rate.toFixed(2) + "\u00D7";
+    save();
+    if(playing) speakCurrent();
+  });
+
+  document.querySelectorAll("#app .sit").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const sit = Number(btn.dataset.sit);
+      const first = SENT.findIndex(s=> s.sitting === sit);
+      if(first > -1){ pause(); goTo(first); scrollTo(SENT[first].sec, "start"); }
+    });
+  });
+
+  document.addEventListener("keydown", e=>{
+    const tag = (e.target.tagName || "").toLowerCase();
+    if(tag === "input" || tag === "select" || tag === "textarea") return;
+    if(e.code === "Space"){ e.preventDefault(); playing ? pause() : play(); }
+    if(e.code === "ArrowRight"){ goTo(idx+1); if(playing) speakCurrent(); }
+    if(e.code === "ArrowLeft"){ goTo(idx-1); if(playing) speakCurrent(); }
+  });
+
+  // Chrome drops long queues into a paused state; nudge it back.
+  setInterval(()=>{ if(playing && synth && synth.paused) synth.resume(); }, 4000);
+
+  /* ---------- saved settings ---------- */
+  let saved = {};
+  function save(){
+    try{
+      const v = JSON.stringify({voiceName: voice ? voice.name : null, rate, idx});
+      if(window.storage && window.storage.set){
+        window.storage.set("reader:treasureisland:b2", v, false);
+      } else if(window.localStorage){
+        localStorage.setItem("reader:treasureisland:b2", v);
+      }
+    }catch(e){}
+  }
+  async function restore(){
+    try{
+      let r = null;
+      if(window.storage && window.storage.get){
+        r = await window.storage.get("reader:treasureisland:b2", false);
+      } else if(window.localStorage){
+        const v = localStorage.getItem("reader:treasureisland:b2");
+        r = v ? {value: v} : null;
+      }
+      {
+        if(r && r.value){
+          saved = JSON.parse(r.value);
+          if(typeof saved.rate === "number"){ rate = saved.rate; rateEl.value = rate; rateOut.textContent = rate.toFixed(2)+"\u00D7"; }
+          if(typeof saved.idx === "number") idx = Math.min(saved.idx, SENT.length-1);
+        }
+      }
+    }catch(e){}
+    loadVoices();
+    paint(false);
+  }
+
+  /* ---------- boot ---------- */
+  function sizeBar(){
+    const h = document.querySelector("#app .bar").offsetHeight;
+    app.style.setProperty("--barH", h + "px");
+  }
+  window.addEventListener("resize", sizeBar);
+  sizeBar();
+
+  if(!synth){
+    const n = document.createElement("p");
+    n.className = "notice";
+    n.textContent = "This browser will not read aloud. Open the file in Chrome, Edge, or Safari and it will work.";
+    document.querySelector("#app .console-inner").appendChild(n);
+  } else {
+    if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+    loadVoices();
+  }
+  restore();
+})();
+</script>
+
+</body>
+</html>
